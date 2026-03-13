@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Campus Basket Pty Ltd</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+<style>
+  /* ─── Reset & Variables ─── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary:            #16a34a;
+    --primary-light:      #dcfce7;
+    --primary-foreground: #ffffff;
+    --foreground:         #111827;
+    --muted-foreground:   #6b7280;
+    --background:         #ffffff;
+    --muted-bg:           #f3f4f6;
+    --border:             #e5e7eb;
+    --card-bg:            #ffffff;
+    --radius:             0.625rem;          /* 10px @ 16 base */
+    --font-body:          'DM Sans', system-ui, sans-serif;
+    --font-display:       'DM Serif Display', Georgia, serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--background);
+    color: var(--foreground);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ─── SVG Icons ─── */
+  .icon { display: inline-block; flex-shrink: 0; }
+  .icon svg { width: 100%; height: 100%; display: block; }
+
+  /* ─── Utility ─── */
+  .container { max-width: 71.25rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 1.5rem); }
+  .text-center { text-align: center; }
+
+  /* ─── Buttons ─── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: clamp(0.375rem, 1.5vw, 0.5rem);
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2.2vw, 1.0625rem); /* 16–17px */
+    font-weight: 600;
+    padding: clamp(0.75rem, 2vw, 0.875rem) clamp(1.25rem, 4vw, 2rem);
+    border-radius: 0.5rem;
+    border: 2px solid transparent;
+    cursor: pointer; transition: all .2s ease;
+    text-decoration: none; white-space: nowrap;
+  }
+  .btn-primary  { background: var(--primary); color: #fff; }
+  .btn-primary:hover  { background: #15803d; transform: translateY(-1px); box-shadow: 0 0.25rem 0.75rem rgba(22,163,74,.35); }
+
+  .btn-outline  { background: transparent; color: var(--foreground); border-color: var(--border); }
+  .btn-outline:hover  { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+  .btn-secondary { background: #fff; color: var(--primary); border-color: transparent; }
+  .btn-secondary:hover { background: #f0fdf4; transform: translateY(-1px); box-shadow: 0 0.25rem 0.75rem rgba(22,163,74,.25); }
+
+  .btn-outline-light  { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+  .btn-outline-light:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+  .btn svg { width: 1.25rem; height: 1.25rem; }
+
+  /* ─── Hero ─── */
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(to bottom, rgba(22,163,74,.06) 0%, var(--background) 100%);
+    padding: clamp(4.5rem, 12vw, 9.375rem) 0 clamp(5rem, 13vw, 9.375rem);
+  }
+
+  .hero .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(clamp(3rem, 8vw, 5rem)); pointer-events: none;
+  }
+  .hero .blob-tl {
+    top: -7.5%; left: -8.75%;
+    width: clamp(12rem, 30vw, 20rem); height: clamp(12rem, 30vw, 20rem);
+    background: rgba(22,163,74,.1);
+  }
+  .hero .blob-br {
+    bottom: -11.25%; right: -11.25%;
+    width: clamp(15rem, 38vw, 26.25rem); height: clamp(15rem, 38vw, 26.25rem);
+    background: rgba(22,163,74,.1);
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 46.25rem; margin: 0 auto; text-align: center; }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: clamp(0.75rem, 2vw, 1.125rem);
+    letter-spacing: -.02em;
+  }
+  .hero h1 .green { color: var(--primary); }
+  .hero h1 .dark  { color: var(--foreground); }
+
+  .hero .tagline {
+    color: var(--primary); font-weight: 600;
+    font-size: clamp(1rem, 2.4vw, 1.125rem);
+    margin-bottom: clamp(0.5rem, 1.5vw, 0.875rem);
+  }
+  .hero .subtitle {
+    color: var(--muted-foreground);
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+  }
+
+  .hero-btns { display: flex; flex-wrap: wrap; gap: clamp(0.625rem, 2vw, 0.875rem); justify-content: center; }
+
+  /* ─── Contact Banner ─── */
+  .contact-banner { background: var(--primary); color: #fff; padding: clamp(0.875rem, 2.5vw, 1.375rem) 0; }
+  .contact-banner .inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: clamp(0.75rem, 2vw, 1.125rem) clamp(1.25rem, 3.5vw, 2rem);
+    font-size: clamp(0.875rem, 2vw, 0.9375rem);
+  }
+  .contact-banner .pill { display: flex; align-items: center; gap: 0.5rem; }
+  .contact-banner .pill .icon { width: 1.25rem; height: 1.25rem; }
+  .contact-banner a { color: #fff; text-decoration: underline; font-weight: 500; }
+  .contact-banner a:hover { text-decoration: none; }
+  .contact-banner .divider { width: 1px; height: 1.5rem; background: rgba(255,255,255,.3); }
+  @media (max-width: 37.5rem) { .contact-banner .divider { display: none; } }
+
+  /* ─── Features ─── */
+  .features { padding: clamp(2.75rem, 8vw, 5.625rem) 0; }
+  .features h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin-bottom: clamp(0.5rem, 1.5vw, 0.875rem);
+  }
+  .features .sub {
+    color: var(--muted-foreground);
+    font-size: clamp(0.9375rem, 2.2vw, 1.0625rem);
+    max-width: 38.75rem;
+    margin: 0 auto clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(14rem, 40vw, 15rem), 1fr));
+    gap: clamp(1rem, 2.5vw, 1.375rem);
+  }
+  .feature-card {
+    border: 2px solid var(--border); border-radius: var(--radius);
+    padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1rem, 2.5vw, 1.5rem);
+    background: var(--card-bg);
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .feature-card:hover { border-color: rgba(22,163,74,.45); box-shadow: 0 0.375rem 1.25rem rgba(22,163,74,.1); }
+
+  .feature-icon {
+    width: 3rem; height: 3rem; border-radius: 0.625rem;
+    background: var(--primary-light);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: clamp(0.75rem, 2vw, 1.125rem);
+  }
+  .feature-icon .icon { width: 1.5rem; height: 1.5rem; color: var(--primary); }
+  .feature-card h3 { font-size: clamp(1rem, 2.2vw, 1.0625rem); font-weight: 600; margin-bottom: 0.5rem; }
+  .feature-card p  { color: var(--muted-foreground); font-size: clamp(0.875rem, 2vw, 0.9rem); }
+
+  /* ─── Stats ─── */
+  .stats { padding: clamp(2.75rem, 8vw, 5.625rem) 0; background: var(--muted-bg); }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(8rem, 25vw, 11.25rem), 1fr));
+    gap: clamp(1.5rem, 4vw, 2.5rem); text-align: center;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: var(--primary); font-weight: 700;
+    margin-bottom: 0.375rem;
+  }
+  .stat-label { color: var(--muted-foreground); font-size: clamp(0.875rem, 2vw, 0.9375rem); }
+
+  /* ─── CTA ─── */
+  .cta-section { padding: clamp(2.75rem, 8vw, 5.625rem) 0; }
+  .cta-card {
+    background: var(--primary); color: #fff;
+    border-radius: clamp(0.875rem, 2.5vw, 1.125rem);
+    padding: clamp(2rem, 7vw, 4.375rem) clamp(1rem, 4vw, 1.75rem);
+    text-align: center;
+  }
+  .cta-card .cta-icon { width: 3.25rem; height: 3.25rem; margin: 0 auto clamp(0.75rem, 2vw, 1.375rem); opacity: .9; }
+  .cta-card h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin-bottom: clamp(0.5rem, 1.5vw, 0.875rem);
+  }
+  .cta-card p {
+    font-size: clamp(0.9375rem, 2.2vw, 1.0625rem); opacity: .9;
+    max-width: 32.5rem;
+    margin: 0 auto clamp(1.25rem, 3vw, 2rem);
+  }
+  .cta-btns { display: flex; flex-wrap: wrap; gap: clamp(0.625rem, 2vw, 0.875rem); justify-content: center; }
+
+  /* ─── Privacy Footer ─── */
+  .privacy { padding: clamp(1rem, 2.5vw, 1.75rem) 0; border-top: 1px solid var(--border); }
+  .privacy .inner {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0.5rem; color: var(--muted-foreground);
+    font-size: clamp(0.8125rem, 1.8vw, 0.875rem);
+  }
+  .privacy .icon { width: 1rem; height: 1rem; }
+
+  /* ─── Modal Overlay ─── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(17,24,39,.55);
+    backdrop-filter: blur(0.25rem);
+    z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    padding: clamp(0.75rem, 3vw, 1.25rem);
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s ease;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  /* ─── Modal Box ─── */
+  .modal {
+    background: #fff;
+    border-radius: clamp(0.75rem, 2.5vw, 1.125rem);
+    width: 100%; max-width: 32.5rem;
+    max-height: 90vh; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 1.5rem 3.75rem rgba(0,0,0,.18);
+    position: relative;
+    transform: translateY(1.75rem) scale(.96);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+  /* ─── Close button ─── */
+  .modal-close {
+    position: absolute;
+    top: clamp(0.625rem, 2vw, 1rem);
+    right: clamp(0.625rem, 2vw, 1rem);
+    z-index: 2;
+    width: 2.125rem; height: 2.125rem; border-radius: 50%;
+    border: none; background: var(--muted-bg);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: background .2s;
+  }
+  .modal-close:hover { background: #e5e7eb; }
+  .modal-close svg { width: 1.125rem; height: 1.125rem; color: var(--muted-foreground); }
+
+  /* ─── Step panels ─── */
+  .modal-steps { display: flex; transition: none; }
+  .modal-step  { min-width: 100%; flex-shrink: 0; transition: opacity .3s ease; }
+  .modal-steps.slide { transition: transform .42s cubic-bezier(.4,0,.2,1); }
+
+  /* ─── Step 1 – Google Form ─── */
+  .step-form .form-header {
+    background: var(--primary); color: #fff;
+    padding: clamp(1rem, 3vw, 1.75rem) clamp(1rem, 3vw, 1.75rem) clamp(0.875rem, 2.5vw, 1.5rem);
+    text-align: center;
+  }
+  .step-form .form-header h2 { font-family: var(--font-display); font-size: clamp(1.25rem, 3.5vw, 1.6rem); margin-bottom: 0.375rem; }
+  .step-form .form-header p  { font-size: clamp(0.8125rem, 1.8vw, 0.875rem); opacity: .85; }
+
+  .step-form iframe {
+    width: 100%; height: clamp(18rem, 55vw, 26.25rem); border: none; display: block;
+  }
+
+  .step-form .continue-wrap {
+    padding: clamp(0.75rem, 2.5vw, 1.125rem) clamp(1rem, 3vw, 1.75rem) clamp(1rem, 2.5vw, 1.5rem);
+    text-align: center;
+  }
+  .step-form .btn-continue {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: clamp(0.875rem, 2vw, 0.9375rem); font-weight: 600;
+    background: var(--primary); color: #fff;
+    border: none;
+    padding: clamp(0.625rem, 1.8vw, 0.75rem) clamp(1rem, 3vw, 1.75rem);
+    border-radius: 0.5rem;
+    cursor: pointer; transition: background .2s, transform .15s;
+  }
+  .step-form .btn-continue:hover { background: #15803d; transform: translateY(-1px); }
+  .step-form .btn-continue svg  { width: 1.125rem; height: 1.125rem; }
+  .step-form .continue-hint { color: var(--muted-foreground); font-size: clamp(0.75rem, 1.6vw, 0.8125rem); margin-top: 0.625rem; }
+
+  /* ─── Step 2 – Name & Email ─── */
+  .step-signup {
+    padding: clamp(1.5rem, 5vw, 2.25rem)
+             clamp(1rem, 5vw, 2rem)
+             clamp(1.75rem, 5vw, 2.5rem);
+  }
+  .step-signup .signup-icon {
+    width: 3.5rem; height: 3.5rem; border-radius: 1rem;
+    background: var(--primary-light);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto clamp(0.75rem, 2vw, 1.125rem);
+  }
+  .step-signup .signup-icon svg { width: 1.75rem; height: 1.75rem; color: var(--primary); }
+  .step-signup h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+    text-align: center; margin-bottom: 0.375rem;
+  }
+  .step-signup .signup-sub {
+    text-align: center; color: var(--muted-foreground);
+    font-size: clamp(0.8125rem, 2vw, 0.9rem);
+    margin-bottom: clamp(1rem, 3vw, 1.75rem);
+  }
+
+  .input-group { margin-bottom: clamp(0.75rem, 2vw, 1.125rem); }
+  .input-group label {
+    display: block;
+    font-size: clamp(0.8125rem, 1.8vw, 0.875rem);
+    font-weight: 600; color: var(--foreground);
+    margin-bottom: 0.4375rem;
+  }
+  .input-group .input-wrap { position: relative; }
+  .input-group .input-icon {
+    position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%);
+    width: 1.125rem; height: 1.125rem;
+    color: var(--muted-foreground); pointer-events: none;
+  }
+  .input-group input {
+    width: 100%;
+    padding: clamp(0.625rem, 2vw, 0.8125rem) 1rem clamp(0.625rem, 2vw, 0.8125rem) 2.5rem;
+    border: 2px solid var(--border); border-radius: 0.625rem;
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2.2vw, 1rem); /* 16px min — stops iOS zoom */
+    background: var(--muted-bg); color: var(--foreground);
+    transition: border-color .2s, background .2s, box-shadow .2s;
+    outline: none;
+  }
+  .input-group input::placeholder { color: var(--muted-foreground); }
+  .input-group input:focus {
+    border-color: var(--primary); background: #fff;
+    box-shadow: 0 0 0 0.1875rem rgba(22,163,74,.15);
+  }
+  .input-group input.error  { border-color: #dc2626; }
+  .input-group .err-msg     { color: #dc2626; font-size: 0.8125rem; margin-top: 0.3125rem; display: none; }
+  .input-group .err-msg.show { display: block; }
+
+  .btn-signup {
+    width: 100%;
+    padding: clamp(0.75rem, 2.2vw, 0.875rem);
+    border: none; border-radius: 0.625rem;
+    background: var(--primary); color: #fff;
+    font-family: var(--font-body);
+    font-size: clamp(0.9375rem, 2.2vw, 1rem);
+    font-weight: 600; cursor: pointer;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    margin-top: 0.5rem;
+  }
+  .btn-signup:hover  { background: #15803d; transform: translateY(-1px); box-shadow: 0 0.25rem 0.875rem rgba(22,163,74,.3); }
+  .btn-signup:active { transform: translateY(0); }
+
+  /* ─── Step 3 – Success ─── */
+  .step-success {
+    padding: clamp(2rem, 6vw, 3.25rem)
+             clamp(1rem, 5vw, 2rem)
+             clamp(1.75rem, 5vw, 3rem);
+    text-align: center;
+  }
+  .step-success .success-icon {
+    width: 4.5rem; height: 4.5rem; border-radius: 50%;
+    background: var(--primary-light);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto clamp(0.75rem, 2vw, 1.375rem);
+  }
+  .step-success .success-icon svg { width: 2.25rem; height: 2.25rem; color: var(--primary); }
+  .step-success h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 4vw, 1.7rem);
+    margin-bottom: 0.625rem;
+  }
+  .step-success p {
+    color: var(--muted-foreground);
+    font-size: clamp(0.875rem, 2.2vw, 0.9375rem);
+    max-width: 21.25rem; margin: 0 auto clamp(1rem, 3vw, 1.75rem);
+  }
+
+  .btn-done {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: clamp(0.625rem, 1.8vw, 0.75rem) clamp(1.25rem, 4vw, 2.25rem);
+    border-radius: 0.625rem;
+    background: var(--primary); color: #fff; border: none;
+    font-family: var(--font-body);
+    font-size: clamp(0.875rem, 2vw, 0.9375rem);
+    font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: background .2s;
+    gap: 0.5rem;
+  }
+  .btn-done:hover { background: #15803d; }
+  .btn-done svg   { width: 1.0625rem; height: 1.0625rem; }
+
+  /* success button row */
+  .success-btns { display: flex; flex-wrap: wrap; gap: clamp(0.5rem, 1.8vw, 0.75rem); justify-content: center; }
+  .btn-form {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.4375rem;
+    padding: clamp(0.625rem, 1.8vw, 0.75rem) clamp(1rem, 3vw, 1.5rem);
+    border-radius: 0.625rem;
+    background: var(--primary-light); color: var(--primary);
+    border: 2px solid var(--primary);
+    font-family: var(--font-body);
+    font-size: clamp(0.875rem, 2vw, 0.9375rem);
+    font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: background .2s, box-shadow .2s;
+  }
+  .btn-form:hover { background: #bbf7d0; box-shadow: 0 0.1875rem 0.625rem rgba(22,163,74,.2); }
+  .btn-form svg   { width: 1rem; height: 1rem; }
+
+  /* note under buttons */
+  .success-note {
+    margin-top: clamp(0.75rem, 2vw, 1.25rem);
+    font-size: clamp(0.75rem, 1.7vw, 0.8125rem);
+    color: var(--muted-foreground);
+    max-width: 20rem; margin-left: auto; margin-right: auto;
+  }
+  .success-note strong { color: var(--foreground); }
+
+  /* ─── Fade-in ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(1.375rem); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up    { opacity: 0; animation: fadeUp .55s ease forwards; }
+  .fade-up-d1 { animation-delay: .1s; }
+  .fade-up-d2 { animation-delay: .2s; }
+  .fade-up-d3 { animation-delay: .3s; }
+  .fade-up-d4 { animation-delay: .4s; }
+  .fade-up-d5 { animation-delay: .5s; }
+
+  /* ═══════════════════════════════════════════
+     RESPONSIVE — tablet & down  (< 48rem / 768px)
+     ═══════════════════════════════════════════ */
+  @media (max-width: 47.9375rem) {
+    /* hero button goes full-width when alone */
+    .hero-btns .btn { width: 100%; }
+
+    /* CTA buttons stack full-width */
+    .cta-btns .btn { width: 100%; }
+
+    /* modal slides up from bottom on mobile */
+    .modal-overlay { align-items: flex-end; padding: 0; }
+    .modal         { border-radius: clamp(0.75rem, 3vw, 1.25rem) clamp(0.75rem, 3vw, 1.25rem) 0 0; max-height: 92vh; }
+
+    /* success buttons stack full-width column */
+    .success-btns            { flex-direction: column; align-items: stretch; }
+    .success-btns .btn-done,
+    .success-btns .btn-form  { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-br"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <h1 class="fade-up">
+        <span class="green">Campus Basket</span><span class="dark"> Pty Ltd</span>
+      </h1>
+      <p class="tagline fade-up fade-up-d1">Powered by Purpose</p>
+      <p class="subtitle fade-up fade-up-d2">We are building a cheaper student grocery service for you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CONTACT BANNER ════════════ -->
+<section class="contact-banner">
+  <div class="container">
+    <div class="inner">
+      <div class="pill">
+        <!-- phone -->
+        <span class="icon" style="width:1.25rem;height:1.25rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </span>
+        <span><strong>WhatsApp:</strong>&nbsp;
+          <a href="https://wa.me/27606806717" target="_blank" rel="noopener noreferrer">060 680 6717</a>
+        </span>
+      </div>
+      <div class="divider"></div>
+      <div class="pill">
+        <!-- truck -->
+        <span class="icon" style="width:1.25rem;height:1.25rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </span>
+        <span>Delivery takes 1 business day</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FEATURES ════════════ -->
+<section class="features">
+  <div class="container">
+    <div class="text-center">
+      <h2>Why Choose Campus Basket?</h2>
+      <p class="sub">We understand student life. We understand your problems. That's why we've built a grocery service that fits your needs and budget.</p>
+    </div>
+    <div class="feature-grid" id="featureGrid"></div>
+  </div>
+</section>
+
+<!-- ════════════ STATS ════════════ -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div><div class="stat-num">10+</div><p class="stat-label">Students Served</p></div>
+      <div><div class="stat-num">10+</div><p class="stat-label">Orders Delivered</p></div>
+      <div><div class="stat-num">30%</div><p class="stat-label">Average Savings</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CTA ════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <!-- users icon -->
+      <div class="cta-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h2>Join Campus Basket Today</h2>
+      <p>Create your account and start saving on your grocery shopping. It's free to join!</p>
+      <div class="cta-btns">
+        <a href="https://forms.gle/64cEpS3f1kHsgyjt7" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          Fill Out Form
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </a>
+        <a href="https://wa.me/27606806717?text=Hi!%20I%27d%20like%20to%20place%20an%20order%20with%20Campus%20Basket." target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+          Order Now!
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PRIVACY FOOTER ════════════ -->
+<section class="privacy">
+  <div class="container">
+    <div class="inner">
+      <!-- shield -->
+      <span class="icon" style="width:1rem;height:1rem;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </span>
+      <span>We value your privacy and protect all student data.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ SIGNUP MODAL ════════════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <!-- sliding wrapper -->
+    <div class="modal-steps" id="modalSteps">
+
+      <!-- ── STEP 1: Google Form ── -->
+      <div class="modal-step step-form" id="stepForm">
+        <div class="form-header">
+          <h2>Get Started</h2>
+          <p>Fill out the quick form below, then we'll set up your account.</p>
+        </div>
+        <iframe src="https://forms.gle/64cEpS3f1kHsgyjt7" title="Campus Basket Sign Up Form"></iframe>
+        <div class="continue-wrap">
+          <button class="btn-continue" onclick="goToStep2()">
+            Continue to Account Setup
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <p class="continue-hint">Already submitted the form? Click above to continue.</p>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: Name & Email ── -->
+      <div class="modal-step step-signup" id="stepSignup">
+        <div class="signup-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="8" r="4"/></svg>
+        </div>
+        <h2>Create Your Account</h2>
+        <p class="signup-sub">We just need a couple of details to get you set up.</p>
+
+        <div class="input-group">
+          <label for="inputName">Full Name</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="8" r="4"/></svg>
+            <input type="text" id="inputName" placeholder="e.g. Thabo Dlamini" oninput="clearError('inputName')" />
+          </div>
+          <p class="err-msg" id="errName">Please enter your full name.</p>
+        </div>
+
+        <div class="input-group">
+          <label for="inputEmail">Email Address</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="email" id="inputEmail" placeholder="e.g. thabo@university.ac.za" oninput="clearError('inputEmail')" />
+          </div>
+          <p class="err-msg" id="errEmail">Please enter a valid email address.</p>
+        </div>
+
+        <button class="btn-signup" onclick="submitSignup()">Create Account</button>
+      </div>
+
+      <!-- ── STEP 3: Success ── -->
+      <div class="modal-step step-success" id="stepSuccess">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h2>Account Created!</h2>
+        <p>Nice work, <strong id="confirmedName">student</strong>. One last thing — please fill out the form below so we can get your groceries ready.</p>
+
+        <div class="success-btns">
+          <!-- primary: opens the Google Form -->
+          <a href="https://forms.gle/64cEpS3f1kHsgyjt7" target="_blank" rel="noopener noreferrer" class="btn-done" style="display:inline-flex;align-items:center;gap:0.5rem;">
+            Fill Out Form
+            <!-- external-link icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1.0625rem;height:1.0625rem;"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <!-- secondary: just closes -->
+          <button class="btn-form" onclick="closeModal()">
+            Do it later
+          </button>
+        </div>
+
+        <p class="success-note">A confirmation will also be sent to <strong id="confirmedEmail">your email</strong>.</p>
+      </div>
+
+    </div><!-- /modal-steps -->
+  </div>
+</div>
+
+<!-- ════════════ FEATURE CARDS (JS-rendered, mirrors the JSX array) ════════════ -->
+<script>
+/* ─── Feature cards (unchanged) ─── */
+const features = [
+  {
+    title: "Budget-Friendly Groceries",
+    desc:  "Access affordable groceries tailored for your budget and daily needs.",
+    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>`
+  },
+  {
+    title: "Campus Delivery",
+    desc:  "Convenient delivery right to your campus within 1 business day.",
+    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`
+  },
+  {
+    title: "Secure & Private",
+    desc:  "Your data is protected. We value your privacy above all.",
+    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`
+  },
+  {
+    title: "Easy Ordering",
+    desc:  "Simple online ordering system – add to basket, checkout, done!",
+    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
+  }
+];
+
+document.getElementById('featureGrid').innerHTML = features.map((f, i) => `
+  <div class="feature-card fade-up" style="animation-delay:${0.1 + i * 0.1}s">
+    <div class="feature-icon"><span class="icon" style="width:1.5rem;height:1.5rem;color:var(--primary);">${f.svg}</span></div>
+    <h3>${f.title}</h3>
+    <p>${f.desc}</p>
+  </div>
+`).join('');
+
+/* ─── Modal logic ─── */
+const overlay  = document.getElementById('modalOverlay');
+const steps    = document.getElementById('modalSteps');
+const stepForm = document.getElementById('stepForm');
+
+/* current visible step index (0 = form, 1 = signup, 2 = success) */
+let currentStep = 0;
+
+function openModal() {
+  // always reset to step 0 (Google Form) when opening via this path
+  goToStep(0);
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+// "Get Started" / "Create Your Account" → land directly on the Name & Email step
+function openToSignup() {
+  goToStep(1);                              // jump to step 1 (Name & Email)
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  // reset inputs & errors after transition finishes
+  setTimeout(() => {
+    document.getElementById('inputName').value  = '';
+    document.getElementById('inputEmail').value = '';
+    clearError('inputName');
+    clearError('inputEmail');
+  }, 350);
+}
+
+// close when clicking the dark backdrop (not the modal card itself)
+overlay.addEventListener('click', function(e) {
+  if (e.target === overlay) closeModal();
+});
+
+// close on Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+});
+
+/* slide to a step by index */
+function goToStep(index) {
+  currentStep = index;
+  steps.classList.add('slide');
+  steps.style.transform = `translateX(-${index * 100}%)`;
+}
+
+/* step transitions */
+function goToStep2() { goToStep(1); }
+
+/* ─── Validation helpers ─── */
+function showError(inputId) {
+  document.getElementById(inputId).classList.add('error');
+  document.getElementById('err' + inputId.replace('input','')).classList.add('show');
+}
+function clearError(inputId) {
+  document.getElementById(inputId).classList.remove('error');
+  document.getElementById('err' + inputId.replace('input','')).classList.remove('show');
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+/* ─── Submit handler ─── */
+function submitSignup() {
+  const name  = document.getElementById('inputName').value.trim();
+  const email = document.getElementById('inputEmail').value.trim();
+  let valid   = true;
+
+  if (!name)  { showError('inputName');  valid = false; }
+  if (!email || !isValidEmail(email)) { showError('inputEmail'); valid = false; }
+  if (!valid) return;
+
+  // stamp the confirmed name & email into the success screen
+  document.getElementById('confirmedName').textContent = name.split(' ')[0]; // first name only
+  document.getElementById('confirmedEmail').textContent = email;
+
+  // go to success step
+  goToStep(2);
+}
+</script>
+</body>
+</html>
